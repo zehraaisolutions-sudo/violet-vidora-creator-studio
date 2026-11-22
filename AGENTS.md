@@ -31,3 +31,6 @@ use the editor.
 
 ## Project architecture
 - Keep the public home page at `/` and creator tools on distinct TanStack file routes, sharing navigation and workspace chrome through focused components so each destination remains directly addressable.
+
+- Accounts: sign-in pages are /auth and /reset-password; signed-in pages live under src/routes/_authenticated (client-only gate). Why: session is stored in the browser.
+- Roles live only in public.user_roles checked via has_role(); plan/credits/email on profiles are locked by a trigger for non-admins. Why: prevents users granting themselves privileges.

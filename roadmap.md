@@ -7,3 +7,4 @@
 - [x] Verify routing, preview rendering, and responsive layout.
 - [x] Resolve the reported hook compilation error and remaining missing imports/routes.
 - [ ] Add account/profile features after the user's profile-data choice.
+- [x] Accounts, profiles, roles, preferences, privacy, video history, admin member list
