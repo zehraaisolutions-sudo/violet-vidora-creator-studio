@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { AccountButton } from "@/components/AccountButton";
 import {
   AudioLines,
   Captions,
@@ -64,6 +65,7 @@ export function StudioShell({ active, title, eyebrow, children }: { active: Dest
           <div className="flex min-w-0 items-center gap-3"><div className="lg:hidden"><BrandMark compact /></div><div className="hidden sm:block"><p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">{eyebrow ?? "YOUR CREATIVE SPACE"}</p><p className="mt-0.5 truncate text-sm font-medium text-foreground">{title}</p></div></div>
           <div className="hidden items-center gap-2 md:flex"><span className="rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">Free workspace <span className="ml-1 text-foreground">·</span> 0 credits</span><Link to="/pricing" className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-3 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"><Sparkles className="size-3.5" /> View plans</Link></div>
           <Link to="/create" aria-label="Create a video" className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-accent lg:hidden"><Plus className="size-4" /></Link>
+          <AccountButton />
         </div>
         <nav aria-label="Mobile workspace navigation" className="flex gap-1 overflow-x-auto border-t border-border px-3 py-2 lg:hidden">{[...primaryNav, ...toolNav].map((item) => <Link key={item.to} to={item.to} aria-current={item.to === active ? "page" : undefined} className={`shrink-0 rounded-md px-3 py-1.5 text-xs ${item.to === active ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-secondary"}`}>{item.label}</Link>)}</nav>
       </header>

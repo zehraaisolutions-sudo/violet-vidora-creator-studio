@@ -10,25 +10,38 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EditorRouteImport } from './routes/editor'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SubtitlesRouteImport } from './routes/subtitles'
 import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as VoiceoverRouteImport } from './routes/voiceover'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreateRoute = CreateRouteImport.update({
@@ -61,6 +74,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SubtitlesRoute = SubtitlesRouteImport.update({
   id: '/subtitles',
   path: '/subtitles',
@@ -76,98 +94,126 @@ const VoiceoverRoute = VoiceoverRouteImport.update({
   path: '/voiceover',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/editor': typeof EditorRoute
   '/media': typeof MediaRoute
   '/pricing': typeof PricingRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/subtitles': typeof SubtitlesRoute
   '/templates': typeof TemplatesRoute
   '/voiceover': typeof VoiceoverRoute
+  '/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/editor': typeof EditorRoute
   '/media': typeof MediaRoute
   '/pricing': typeof PricingRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/subtitles': typeof SubtitlesRoute
   '/templates': typeof TemplatesRoute
   '/voiceover': typeof VoiceoverRoute
+  '/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/editor': typeof EditorRoute
   '/media': typeof MediaRoute
   '/pricing': typeof PricingRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/subtitles': typeof SubtitlesRoute
   '/templates': typeof TemplatesRoute
   '/voiceover': typeof VoiceoverRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/assistant'
+    | '/auth'
     | '/create'
     | '/dashboard'
     | '/editor'
     | '/media'
     | '/pricing'
     | '/projects'
+    | '/reset-password'
     | '/subtitles'
     | '/templates'
     | '/voiceover'
+    | '/account'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/assistant'
+    | '/auth'
     | '/create'
     | '/dashboard'
     | '/editor'
     | '/media'
     | '/pricing'
     | '/projects'
+    | '/reset-password'
     | '/subtitles'
     | '/templates'
     | '/voiceover'
+    | '/account'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/assistant'
+    | '/auth'
     | '/create'
     | '/dashboard'
     | '/editor'
     | '/media'
     | '/pricing'
     | '/projects'
+    | '/reset-password'
     | '/subtitles'
     | '/templates'
     | '/voiceover'
+    | '/_authenticated/account'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AssistantRoute: typeof AssistantRoute
+  AuthRoute: typeof AuthRoute
   CreateRoute: typeof CreateRoute
   DashboardRoute: typeof DashboardRoute
   EditorRoute: typeof EditorRoute
   MediaRoute: typeof MediaRoute
   PricingRoute: typeof PricingRoute
   ProjectsRoute: typeof ProjectsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SubtitlesRoute: typeof SubtitlesRoute
   TemplatesRoute: typeof TemplatesRoute
   VoiceoverRoute: typeof VoiceoverRoute
@@ -182,11 +228,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/assistant': {
       id: '/assistant'
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/create': {
@@ -231,6 +291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/subtitles': {
       id: '/subtitles'
       path: '/subtitles'
@@ -252,18 +319,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoiceoverRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AssistantRoute: AssistantRoute,
+  AuthRoute: AuthRoute,
   CreateRoute: CreateRoute,
   DashboardRoute: DashboardRoute,
   EditorRoute: EditorRoute,
   MediaRoute: MediaRoute,
   PricingRoute: PricingRoute,
   ProjectsRoute: ProjectsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SubtitlesRoute: SubtitlesRoute,
   TemplatesRoute: TemplatesRoute,
   VoiceoverRoute: VoiceoverRoute,
