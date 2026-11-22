@@ -24,7 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { StudioShell } from "@/components/StudioShell";
+import { BrandMark, StudioShell } from "@/components/StudioShell";
 import coastFilm from "@/assets/vidooral-editor-film.jpg";
 import fashionFilm from "@/assets/vidoora-social-fashion.jpg";
 import serumFilm from "@/assets/vidoora-product-campaign.jpg";
