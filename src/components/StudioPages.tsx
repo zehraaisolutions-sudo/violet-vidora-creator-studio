@@ -28,6 +28,12 @@ import { BrandMark, StudioShell } from "@/components/StudioShell";
 import coastFilm from "@/assets/vidooral-editor-film.jpg";
 import fashionFilm from "@/assets/vidoora-social-fashion.jpg";
 import serumFilm from "@/assets/vidoora-product-campaign.jpg";
+import brandStoryImage from "@/assets/vidoora-template-brand-story.jpg";
+import destinationFilmImage from "@/assets/vidoora-template-destination-film.jpg";
+import editorialStoryImage from "@/assets/vidoora-template-editorial-story.jpg";
+import productRevealImage from "@/assets/vidoora-template-product-reveal.jpg";
+import styleEditImage from "@/assets/vidoora-template-style-edit.jpg";
+import travelCutImage from "@/assets/vidoora-template-travel-cut.jpg";
 
 const imageProps = { loading: "lazy" as const, width: 1200, height: 900 };
 const projects = [
@@ -36,12 +42,12 @@ const projects = [
   { title: "A softer kind of ritual", kind: "Product film", date: "Nov 12", image: serumFilm },
 ];
 const templateItems = [
-  { name: "The travel cut", category: "Travel", length: "15 sec", image: coastFilm, ratio: "9:16" },
-  { name: "The brand story", category: "Marketing", length: "30 sec", image: serumFilm, ratio: "16:9" },
-  { name: "The style edit", category: "Social", length: "20 sec", image: fashionFilm, ratio: "9:16" },
-  { name: "The destination film", category: "Travel", length: "45 sec", image: coastFilm, ratio: "16:9" },
-  { name: "The product reveal", category: "Marketing", length: "15 sec", image: serumFilm, ratio: "1:1" },
-  { name: "The editorial story", category: "Social", length: "30 sec", image: fashionFilm, ratio: "9:16" },
+  { name: "The travel cut", category: "Travel", length: "15 sec", image: travelCutImage, ratio: "9:16" },
+  { name: "The brand story", category: "Marketing", length: "30 sec", image: brandStoryImage, ratio: "16:9" },
+  { name: "The style edit", category: "Social", length: "20 sec", image: styleEditImage, ratio: "9:16" },
+  { name: "The destination film", category: "Travel", length: "45 sec", image: destinationFilmImage, ratio: "16:9" },
+  { name: "The product reveal", category: "Marketing", length: "15 sec", image: productRevealImage, ratio: "1:1" },
+  { name: "The editorial story", category: "Social", length: "30 sec", image: editorialStoryImage, ratio: "9:16" },
 ];
 
 function PageHeading({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: ReactNode }) {

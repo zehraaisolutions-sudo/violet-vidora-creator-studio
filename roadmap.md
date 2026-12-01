@@ -8,4 +8,4 @@
 - [x] Resolve the reported hook compilation error and remaining missing imports/routes.
 - [ ] Add account/profile features after the user's profile-data choice.
 - [x] Accounts, profiles, roles, preferences, privacy, video history, admin member list
-- [ ] Refresh the template gallery with unique, natural images; exclude baby/family photos.
+- [x] Refresh the template gallery with unique, natural images; exclude baby/family photos.
